@@ -1,3 +1,3 @@
-export default function CreateCards() {
-  return <div>CreateCards</div>;
+export default function CreateCards({ suits, values }) {
+  return [];
 }
