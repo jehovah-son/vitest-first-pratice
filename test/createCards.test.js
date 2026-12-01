@@ -43,4 +43,24 @@ describe("example.CreateCards", () => {
       });
     expect(cardsResult).toThrow();
   });
+
+  it("should create card objects with {suit, value} properties", () => {
+    const cardsResult = CreateCards({ suits, values });
+    const card = cardsResult[0];
+    expect(card).toBeTypeOf("object");
+    expect(card).toHaveProperty("suit");
+    expect(card).toHaveProperty("value");
+  });
+
+  it("should create combination of suits and values", () => {
+    const cardsResult = CreateCards({ suits, values });
+    const tenOfHearts = cardsResult.find(
+      (card) => card.suit === "Hearts" && card.value === "10",
+    );
+    const aceOfSpades = cardsResult.find(
+      (card) => card.suit === "Spades" && card.value === "Ace",
+    );
+    expect(aceOfSpades).toBeDefined();
+    expect(tenOfHearts).toBeDefined();
+  });
 });

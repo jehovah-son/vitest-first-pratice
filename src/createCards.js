@@ -1,8 +1,8 @@
 export default function CreateCards({ suits, values }) {
   let cards = [];
-  for (const suit in suits) {
-    for (const value in values) {
-      cards.push(`${value} of ${suit}`);
+  for (const suit of suits) {
+    for (const value of values) {
+      cards.push({ suit, value });
     }
   }
   if (suits.length !== 4 || values.length !== 13) {
